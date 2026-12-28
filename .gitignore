@@ -1,0 +1,7 @@
+linux/target/
+ios/Aire.xcodeproj/
+ios/build/
+ios/*.log
+Payload/
+*.ipa
+.DS_Store
