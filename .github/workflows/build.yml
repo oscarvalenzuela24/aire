@@ -2,7 +2,7 @@ name: Build
 
 on:
   push:
-    branches: [main]
+    branches: [main, master]
     paths: ["ios/**", "linux/**", ".github/workflows/build.yml"]
   workflow_dispatch:
 
