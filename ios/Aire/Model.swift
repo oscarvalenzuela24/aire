@@ -157,14 +157,14 @@ final class AireModel {
         listener?.newConnectionHandler = { [weak self] conn in
             self?.connBox.add(conn)
             conn.start(queue: .global())
-            self?.receive(conn, into: Data())
+            Task { @MainActor in self?.receive(conn, into: Data()) }
         }
         listener?.start(queue: .global())
     }
 
     private func publish() {
         service?.stop()
-        let s = NetService(domain: "local.", type: "\(aireServiceType).", name: deviceName, port: airePort)
+        let s = NetService(domain: "local.", type: "\(aireServiceType).", name: deviceName, port: Int32(airePort))
         service = s
         s.publish()
     }
